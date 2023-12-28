@@ -5,7 +5,8 @@ that the PROX properly reply to the ARP requests. We then chose to configure PRO
 and l3 sub mode.
 
 The traffic generator can be TREX or any other, such as IXIA or Spirent.
+
 <p align="center">
-<img width="1000" src="https://github.com/msturagit66/samplevnf/assets/154316243/b8f76ef1-e331-4f30-b743-18f1e1de01c0">
+<img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/b8f76ef1-e331-4f30-b743-18f1e1de01c0">
 </p>
 

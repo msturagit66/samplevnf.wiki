@@ -22,3 +22,17 @@ The code has been modified to avoid sending ARP request when a lua table is avai
 MAC address is available there. In this case, the modified code SEND MBUF directly to the port specified in lua table.
 For example:
 
+lpm4.next_hops = {<br>
+&emsp; {id = 1,  port_id = 1, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5"), mpls = 0},<br>
+}<br>
+
+The packet is routed and sent directly to the gateway at MAC address 00:50:56:aa:45:e5.
+
+This behaviour is controlled by the following introduced configuration parameter of sub mode l3:
+- mac from lua = yes/no
+
+If this parameter is included in the configuration without sub mode l3, it is ignored.
+
+Note that the folllowing core configuration (reverting the tx ports), will cause the PROX to not reply to the ARP request
+sent from the outside on rx port 0/if0. Therefore failing to receive packets.
+

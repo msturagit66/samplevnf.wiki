@@ -33,3 +33,32 @@ If this parameter is included in the configuration without sub mode l3, it is ig
 
 Note that the folllowing core configuration (reverting the tx ports), will cause the PROX to not reply to the ARP request
 sent from the outside on rx port 0/if0. Therefore failing to receive packets.
+
+[core 3s0]<br>
+name=Routing<br>
+task=0<br>
+mode=routing<br>
+sub mode=l3<br>
+local ipv4=10.23.118.245<br>
+gateway ipv4=10.23.118.244<br>
+route table=lpm4<br>
+rx port=if0<br>
+tx port=if1,if0<br>
+drop=no<br>
+
+Following is a configuration example that trigger the new behavior.
+
+[core 3s0]<br>
+name=Routing<br>
+task=0<br>
+mode=routing<br>
+sub mode=l3<br>
+mac from lua=yes<br>
+local ipv4=10.23.118.245<br>
+gateway ipv4=10.23.118.244<br>
+route table=lpm4<br>
+rx port=if0<br>
+tx port=if0,if1<br>
+drop=no<br>
+
+As of now it is supporting IPv4 only.

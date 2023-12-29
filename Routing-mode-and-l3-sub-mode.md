@@ -1,4 +1,7 @@
-Using the below configuration:
+If using the below configuration, as per original PROX behavior, when a L3 packet is received with destination IPv4 address 192.10.10.10, this must be routed to the gateway at IP 10.23.164.244
+that is configured on port 1/if1 to reach the destination. The original behaviour is triggering a ARP request on port 0/if0
+requesting the MAC address of IP 10.23.164.244, which is not on the network connected to this port.
+
 
 [core 3s0]<br>
 name=Routing<br>

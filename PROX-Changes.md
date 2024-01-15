@@ -14,7 +14,7 @@ When configured in routing mode and sub mode l3, the original code always trigge
 main transmit port configured for the core that received the packet to be routed. However, the destination
 or the gateway may not be on that port. Therefore it is more appropriate to directly leverage the lua table
 and send the packets to the MAC address of the matching next hop, without triggering an ARP request on the
-wrong port. Changed have been made to address this problem.
+wrong port. Changes have been made to address this problem.
 
 Another aspect is that of configuring multiple Rx and Tx queues independently for the PROX, when configured
 in Routing mode and l3 sub mode. This is important to test the VMware Enhanced Data Path (EDP) switch performances

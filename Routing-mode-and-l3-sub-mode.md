@@ -24,8 +24,10 @@ For example:
 
 local lpm4 = {}<br>
 lpm4.next_hops = {<br>
+```
    {id = 0,  port_id = 1, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7"), mpls = 0},<br>
    {id = 1,  port_id = 1, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5"), mpls = 0},<br>
+```
 }<br>
 
 lpm4.routes = {<br>

@@ -23,7 +23,7 @@ on routing (lua) lookup.
 For example:
 
 local lpm4 = {}<br>
-lpm4.next_hops = {
+lpm4.next_hops = {<br>
    {id = 0,  port_id = 1, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7"), mpls = 0},<br>
    {id = 1,  port_id = 1, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5"), mpls = 0},<br>
 }<br>
@@ -35,7 +35,7 @@ lpm4.routes = {<br>
    {cidr = {ip = ip("50.0.0.0"), depth = 16}, next_hop_id = 0},<br>
 }<br>
 
-The lua lookup will find that destination IP 16.0.0.1 belong to CIDR 16.0.0.0/16 and must be routed to
+The lua lookup will find that destination IP 16.0.0.10 belong to CIDR 16.0.0.0/16 and must be routed to
 port id 1 to the next hop IP 10.23.164.244 that has MAC address 00:50:56:aa:45:e5. The packet is updated in
 the mbuf and sent correctly on port 1/if1.
 

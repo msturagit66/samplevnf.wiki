@@ -12,7 +12,105 @@ two cores for each load balancer will result in two Rx queues per each port (i.e
 The number of Tx queues that will be used depends on the number of workers, each worker correspond to one core.
 For example, configuring four workers will result in four Tx queues. It should be noted that the routing configuration
 implies two interfaces in Tx, this is because the lua table may specify routing on both ports. Therefore the Tx queues
-will be four on each of the two ports, meaning 8 queues.
+will be four on each of the two ports, meaning 8 queues.<br>
+
+The following configuration file requires a kubernetes worker node (VM) sized with a minimum of 12 vCPUs with PROX running as container/CNF.
+
+[eal options]<br>
+-n=4 ; force number of memory channels<br>
+no-output=no ; disable DPDK debug output<br>
+
+[port 0]<br>
+name=if0<br>
+mac=hardware<br>
+rx desc=256<br>
+tx desc=512<br>
+promiscuous=no<br>
+
+[port 1]<br>
+name=if1<br>
+mac=hardware<br>
+rx desc=256<br>
+tx desc=512<br>
+promiscuous=no<br>
+
+[defaults]<br>
+mempool size=16K<br>
+
+[lua]
+lpm4 = dofile("ipv4.lua")<br>
+
+[global]<br>
+start time=5<br>
+name=Routing (2x)<br>
+
+[variables]<br>
+$wk=3s0-6s0<br>
+$lbp0=7s0-8s0<br>
+$lbp1=9s0-10s0<br>
+
+[core 2s0]<br>
+mode=master
+
+[core $lbp0]<br>
+name=LB-port0<br>
+task=0<br>
+mode=lbnetipv4<br>
+rx port=if0<br>
+tx cores=(${wk})t0 proto=ipv4<br>
+drop=no<br>
+
+[core $lbp1]<br>
+name=LB-port1<br>
+task=0<br>
+mode=lbnetipv4<br>
+rx port=if1<br>
+tx cores=(${wk})t1 proto=ipv4<br>
+drop=no<br>
+
+[core $wk]<br>
+name=Workers<br>
+task=0<br>
+mode=routing<br>
+sub mode=l3<br>
+mac from lua=yes<br>
+local ipv4=10.71.194.91<br>
+gateway ipv4=10.71.194.90<br>
+route table=lpm4<br>
+rx ring=yes<br>
+tx port=if0,if1<br>
+drop=no<br>
+
+task=1<br>
+mode=routing<br>
+sub mode=l3<br>
+mac from lua=yes<br>
+local ipv4=172.16.1.251<br>
+gateway ipv4=172.16.1.250<br>
+route table=lpm4<br>
+rx ring=yes<br>
+tx port=if1,if0<br>
+drop=no<br>
+
+The following is the lua table example used for the above configuration.
+
+local lpm4 = {}<br>
+lpm4.next_hops = {<br>
+   {id = 0,  port_id = 1, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7")},<br>
+   {id = 1,  port_id = 1, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5")},<br>
+}<br>
+
+lpm4.routes = {<br>
+   {cidr = {ip = ip("16.0.0.0"), depth = 16}, next_hop_id = 1},<br>
+   {cidr = {ip = ip("48.0.0.0"), depth = 16}, next_hop_id = 0},<br>
+   {cidr = {ip = ip("18.0.0.0"), depth = 16}, next_hop_id = 1},<br>
+   {cidr = {ip = ip("50.0.0.0"), depth = 16}, next_hop_id = 0},<br>
+}<br>
+
+return lpm4<br>
+
+The following figure is showing the EDP port list and lcores allocation, with Rx and Tx queues.
+As previously explained, we see 8 Tx queues, however, with the specified lua table only 4 queues will carry traffic.
 
 <p align="center">
 <img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/42b822bc-4d9d-47b9-a0da-c36ecc58432d">

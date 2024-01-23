@@ -15,5 +15,5 @@ implies two interfaces in Tx, this is because the lua table may specify routing 
 will be four on each of the two ports, meaning 8 queues.
 
 <p align="center">
-<img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/60060fcb-6c70-4cae-bcf6-97dc159e5f72">
+<img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/42b822bc-4d9d-47b9-a0da-c36ecc58432d">
 </p>

@@ -96,7 +96,7 @@ The following is the lua table example used for the above configuration.
 
 local lpm4 = {}<br>
 lpm4.next_hops = {<br>
-$~~~~~$ {id = 0,  port_id = 1, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7")<br />
+$~~~~~$ {id = 0,  port_id = 1, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7")},<br />
 $~~~~~$ {id = 1,  port_id = 1, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5")},<br />
 }<br>
 

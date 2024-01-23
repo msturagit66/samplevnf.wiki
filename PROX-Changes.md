@@ -20,4 +20,4 @@ Another aspect is that of configuring multiple Rx and Tx queues independently fo
 in Routing mode and l3 sub mode. This is important to test the VMware Enhanced Data Path (EDP) switch performances
 emulating CNFs or VNFs that implement Rx and Tx queues, as well as verify RSS improvements.
 To achieve this behavior we use an architecture that leverages load balancer and workers, each configured
-with different number of cores. Changes have made to make l3 working when receiving from rx rings.
+with different number of cores. Changes have been made to make l3 working when receiving from rx rings.

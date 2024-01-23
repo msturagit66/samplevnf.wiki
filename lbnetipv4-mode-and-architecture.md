@@ -10,3 +10,6 @@ The number of Rx queues that will be used depends on the number of cores configu
 two cores for each load balancer will result in two Rx queues per each port (i.e. two Rx queues on Port 0 and two Rx queues on Port 1).<br>
 
 The number of Tx queues that will be used depends on the number of workers, each worker correspond to one core.
+For example, configuring four workers will result in four Tx queues. It should be noted that the routing configuration
+implies two interfaces in Tx, this is because the lua table may specify routing on both ports. Therefore the Tx queues
+will be four on each of the two ports, meaning 8 queues. 

@@ -3,7 +3,7 @@ The load balancers distribute packets to n workers that are configured in routin
 route the packets based on an ipv4 lua table.
 
 <p align="center">
-<img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/6f1ab0a2-51a2-428b-9142-4d0d9cb3086b">
+<img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/60060fcb-6c70-4cae-bcf6-97dc159e5f72">
 </p>
 
 The number of Rx queues that will be used depends on the number of cores configured for a load balancer. For example, configuring

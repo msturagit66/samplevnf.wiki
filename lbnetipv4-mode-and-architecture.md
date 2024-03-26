@@ -111,6 +111,7 @@ return lpm4<br>
 
 The following figure is showing the EDP port list and lcores allocation, with Rx and Tx queues.
 As previously explained, we see 8 Tx queues, however, with the specified lua table only 4 queues will carry traffic.
+The other queues are used for ARP reply only.
 
 <p align="center">
 <img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/42b822bc-4d9d-47b9-a0da-c36ecc58432d">

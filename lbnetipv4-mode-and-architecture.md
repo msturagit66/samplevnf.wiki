@@ -10,9 +10,7 @@ The number of Rx queues that will be used depends on the number of cores configu
 two cores for each load balancer will result in two Rx queues per each port (i.e. two Rx queues on Port 0 and two Rx queues on Port 1).<br>
 
 The number of Tx queues that will be used depends on the number of workers, each worker correspond to one core.
-For example, configuring four workers will result in four Tx queues. It should be noted that the routing configuration
-implies two interfaces in Tx, this is because the lua table may specify routing on both ports. Therefore the Tx queues
-will be four on each of the two ports, meaning 8 queues.<br>
+For example, configuring four workers will result in four Tx queues. The code has been updated to enable routing configuration with a single Tx port. The answer to ARP and PING is going on the control plane port configured with the additional argument 'configure ipv4 on port'.<br>
 
 The following configuration file requires a kubernetes worker node (VM) sized with a minimum of 12 vCPUs with PROX running as container/CNF.
 
@@ -75,10 +73,11 @@ mode=routing<br>
 sub mode=l3<br>
 mac from lua=yes<br>
 local ipv4=10.71.194.91<br>
+configure ipv4 on port=if0
 gateway ipv4=10.71.194.90<br>
 route table=lpm4<br>
 rx ring=yes<br>
-tx port=if0,if1<br>
+tx port=if1<br>
 drop=no<br>
 
 task=1<br>
@@ -86,18 +85,19 @@ mode=routing<br>
 sub mode=l3<br>
 mac from lua=yes<br>
 local ipv4=172.16.1.251<br>
+configure ipv4 on port=if1
 gateway ipv4=172.16.1.250<br>
 route table=lpm4<br>
 rx ring=yes<br>
-tx port=if1,if0<br>
+tx port=if0<br>
 drop=no<br>
 
 The following is the lua table example used for the above configuration.
 
 local lpm4 = {}<br>
 lpm4.next_hops = {<br>
-$~~~~~$ {id = 0,  port_id = 1, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7")},<br />
-$~~~~~$ {id = 1,  port_id = 1, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5")},<br />
+$~~~~~$ {id = 0,  port_id = 0, ip = ip("10.23.118.244"), mac = mac("00:50:56:aa:e4:f7")},<br />
+$~~~~~$ {id = 1,  port_id = 0, ip = ip("10.23.164.244"), mac = mac("00:50:56:aa:45:e5")},<br />
 }<br>
 
 lpm4.routes = {<br>
@@ -110,9 +110,11 @@ $~~~~~$ {cidr = {ip = ip("50.0.0.0"), depth = 16}, next_hop_id = 0},<br>
 return lpm4<br>
 
 The following figure is showing the EDP port list and lcores allocation, with Rx and Tx queues.
-As previously explained, we see 8 Tx queues, however, with the specified lua table only 4 queues will carry traffic.
-The other queues are used for ARP reply only.
 
 <p align="center">
 <img width="500" src="https://github.com/msturagit66/samplevnf/assets/154316243/42b822bc-4d9d-47b9-a0da-c36ecc58432d">
 </p>
+
+The figure below is showing dedicated RSS with 2 hardware queues assigned to each vNIC of the worker node used by the PROX container.
+
+<p align="center">

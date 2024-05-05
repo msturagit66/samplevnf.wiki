@@ -112,7 +112,7 @@ return lpm4<br>
 The following figure is showing the EDP port list and lcores allocation, with Rx and Tx queues.
 
 <p align="center">
-<img width="500" src="https://github.com/msturagit66/samplevnf/assets/xxxxxx">
+<img width="500" src="https://github.com/msturagit66/samplevnf/issues/3#issue-2279622550">
 </p>
 
 The figure below is showing dedicated RSS with 2 hardware queues assigned to each vNIC of the worker node used by the PROX container.
